@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Brutalista - Ilha do Fundão</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --text-color: #111111;
+            --alert-color: #FF3B00;
+            --border-color: #111111;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { font-family: var(--font-mono); background: var(--bg-color); color: var(--text-color); }
+
+        /* O Mapa ocupa a tela toda */
+        #mapa { width: 100vw; height: 100vh; background-color: #e0e0e0; }
+
+        /* A Caixa de Legenda Brutalista (Flutuando sobre o mapa) */
+        .legenda-brutalista {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: #fff;
+            border: 2px solid var(--border-color);
+            padding: 1.5rem;
+            box-shadow: 6px 6px 0 var(--border-color);
+            width: 320px;
+        }
+
+        .legenda-brutalista h2 { font-size: 1.2rem; text-transform: uppercase; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        
+        .item-legenda { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; }
+        
+        /* Desenhos da legenda iguais aos que vão pro mapa */
+        .simbolo-agua { width: 16px; height: 16px; background: #fff; border: 2px solid var(--border-color); display: inline-block; }
+        .simbolo-calor { width: 16px; height: 16px; background: var(--alert-color); border: 2px solid var(--border-color); display: inline-block; }
+        
+        /* Customizando os Popups do Leaflet para ficarem quadrados e sem sombra suave */
+        .leaflet-popup-content-wrapper { border-radius: 0; border: 2px solid var(--border-color); box-shadow: 4px 4px 0 var(--border-color); font-family: var(--font-mono); }
+        .leaflet-popup-tip { display: none; } /* Tira a setinha inútil de baixo do popup */
+    </style>
+</head>
+<body>
+
+    <div class="legenda-brutalista">
+        <h2>REFÚGIOS FRESCOS</h2>
+        <div class="item-legenda">
+            <span class="simbolo-calor"></span> Ponto de Medição
+        </div>
+        <div class="item-legenda">
+            <span class="simbolo-agua"></span> Ponto de Hidratação
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.7rem; border-top: 1px solid #111; padding-top: 0.5rem;">DADOS: ILHA DO FUNDÃO (26.06.2025)</p>
+    </div>
+
+    <div id="mapa"></div>
+
+    <script>
+        // 1. Inicializa o mapa com o zoom apontado para a Ilha do Fundão
+        const map = L.map('mapa', {
+            center: [-22.858, -43.232], // Coordenadas aproximadas do Fundão
+            zoom: 15,
+            zoomControl: false // Desliga os botões de zoom padrão para podermos estilizá-los depois
+        });
+
+        // 2. O Segredo: Usando um Basemap "Toner" em Preto e Branco
+        // Isso dá a cara de planta arquitetônica ou manual de laboratório
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; CartoDB',
+            maxZoom: 19
+        }).addTo(map);
+
+        // 3. Criando nossos "Ícones Brutalistas" com HTML/CSS em vez de imagens PNG
+        const iconeCalor = L.divIcon({
+            className: 'custom-icon',
+            html: '<div style="width: 20px; height: 20px; background: #FF3B00; border: 2px solid #111;"></div>',
+            iconSize: [20, 20]
+        });
+
+        const iconeAgua = L.divIcon({
+            className: 'custom-icon',
+            html: '<div style="width: 20px; height: 20px; background: #FFF; border: 2px solid #111;"></div>',
+            iconSize: [20, 20]
+        });
+
+        // 4. Adicionando pontos no mapa (Coordenadas fictícias para exemplo na ilha)
+        L.marker([-22.855, -43.230], {icon: iconeCalor}).addTo(map)
+         .bindPopup('<b>ESTRESSE FORTE</b><br>PET > 35°C (Exposto)');
+
+        L.marker([-22.860, -43.228], {icon: iconeCalor}).addTo(map)
+         .bindPopup('<b>ESTRESSE FORTE</b><br>PET > 35°C (Exposto)');
+
+        L.marker([-22.858, -43.235], {icon: iconeAgua}).addTo(map)
+         .bindPopup('<b>REFÚGIO</b><br>Bebedouro Público (CCS)');
+         
+        L.marker([-22.862, -43.232], {icon: iconeAgua}).addTo(map)
+         .bindPopup('<b>REFÚGIO</b><br>Pátio Arborizado (FAU)');
+
+    </script>
+</body>
+</html>

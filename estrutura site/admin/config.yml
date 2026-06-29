@@ -1,0 +1,23 @@
+backend:
+  name: github
+  repo: seu-usuario/calor-urbano # MUDAR ISSO QUANDO CRIAR O GITHUB
+  branch: main # Ramo principal do repositório
+
+media_folder: "img" # Onde as imagens do painel serão salvas
+public_folder: "/img"
+
+collections:
+  # Aqui criamos a seção para editar os dados do gráfico
+  - name: "dados"
+    label: "Dados da Pesquisa"
+    files:
+      - file: "dados/extremos.json"
+        label: "Gráfico: Extremos Térmicos"
+        name: "grafico_extremos"
+        fields:
+          - label: "Dados Anuais"
+            name: "historico"
+            widget: "list"
+            fields:
+              - {label: "Data ou Semana", name: "data", widget: "string"}
+              - {label: "Dias acima de 40°C", name: "valor", widget: "number"}
